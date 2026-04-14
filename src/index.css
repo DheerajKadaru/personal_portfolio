@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark (default) */
+  --bg: #0b0f19;
+  --surface: rgba(17, 24, 39, 0.72);
+  --surface-strong: rgba(17, 24, 39, 0.92);
+  --surface-subtle: rgba(255, 255, 255, 0.04);
+  --surface-subtle-hover: rgba(255, 255, 255, 0.06);
+  --chip: rgba(255, 255, 255, 0.045);
+  --chip-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --text: rgba(226, 232, 240, 0.84);
+  --text-strong: rgba(226, 232, 240, 0.97);
+  --muted: rgba(148, 163, 184, 0.78);
+  --accent: #3b82f6;
+  --accent2: #8b5cf6;
+  --ring: rgba(59, 130, 246, 0.42);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 28px 80px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme='light'] {
+  --bg: #f6f7fb;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --surface-subtle: rgba(2, 6, 23, 0.04);
+  --surface-subtle-hover: rgba(2, 6, 23, 0.06);
+  --chip: rgba(2, 6, 23, 0.045);
+  --chip-hover: rgba(2, 6, 23, 0.07);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: rgba(15, 23, 42, 0.80);
+  --text-strong: rgba(15, 23, 42, 0.94);
+  --muted: rgba(51, 65, 85, 0.76);
+  --accent: #2563eb;
+  --accent2: #7c3aed;
+  --ring: rgba(37, 99, 235, 0.34);
+  --shadow-soft: 0 1px 0 rgba(15, 23, 42, 0.06),
+    0 28px 70px rgba(15, 23, 42, 0.10);
+
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Make the "ambient" gradients work in light theme too */
+html[data-theme='light'] .hero-grid {
+  opacity: 0.22;
+}
+
+html[data-theme='light'] .hero-glow {
+  filter: saturate(1.05);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.20);
+}
+
+/* Better focus rings while keeping UI minimal */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Smooth scroll for nav anchors */
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes heroShift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    filter: saturate(1.05);
+  }
+
+  50% {
+    transform: translate3d(2%, 1%, 0) scale(1.02);
+    filter: saturate(1.2);
+  }
+
+  100% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    filter: saturate(1.05);
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(60% 50% at 50% 20%, black, transparent 70%);
+}
+
+.hero-glow {
+  background: radial-gradient(45% 45% at 35% 35%,
+      rgba(59, 130, 246, 0.38),
+      transparent 65%),
+    radial-gradient(40% 40% at 70% 35%,
+      rgba(139, 92, 246, 0.26),
+      transparent 70%);
+  animation: heroShift 10s ease-in-out infinite;
+}
+
+.hero-visual {
+  background: radial-gradient(60% 50% at 30% 35%,
+      rgba(59, 130, 246, 0.55),
+      transparent 70%),
+    radial-gradient(55% 55% at 75% 45%,
+      rgba(139, 92, 246, 0.42),
+      transparent 72%),
+    radial-gradient(70% 60% at 52% 70%,
+      rgba(255, 255, 255, 0.08),
+      transparent 60%);
+  animation: heroShift 12s ease-in-out infinite;
+}
+
+/* Premium Glowing Hex Profile */
+.hex-container {
+  filter:
+    drop-shadow(0 0 18px rgba(34, 211, 238, 0.75)) drop-shadow(0 0 30px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 100px rgba(34, 211, 238, 0.2)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+}
+
+.hex-shape {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 70%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.hex-main {
+  background-color: #28a5b8;
+  /* SOLID bright cyan */
+  width: 100%;
+  height: 100%;
+}
+
+.hex-image-pixel {
+  width: 110%;
+  height: 180%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -68%);
+  /* Shift up — head pops above hex top */
+  object-fit: cover;
+  object-position: 50% 70%;
+  /* Subject is high in source, pull up */
+  image-rendering: auto;
+
+  /* Open at top (head overflows), sealed to hex at bottom/sides */
+  clip-path: polygon(-5% -100%,
+      /* Top-left open */
+      105% -100%,
+      /* Top-right open */
+      115% 75%,
+      /* Hex right-bottom */
+      50% 96%,
+      /* Hex bottom point */
+      -14% 75%
+      /* Hex left-bottom */
+    );
+
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+  z-index: 10;
+}
+
+/* Remove all old/bad effects */
+.hex-float-depth {
+  display: none;
+}
+
+
+/* Legacy hex effects removed */
