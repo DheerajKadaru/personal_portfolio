@@ -87,18 +87,15 @@ html {
 
 @keyframes heroShift {
   0% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-    filter: saturate(1.05);
+    transform: translate3d(-1%, -1%, 0);
   }
 
   50% {
-    transform: translate3d(2%, 1%, 0) scale(1.02);
-    filter: saturate(1.2);
+    transform: translate3d(1%, 1%, 0);
   }
 
   100% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-    filter: saturate(1.05);
+    transform: translate3d(-1%, -1%, 0);
   }
 }
 
@@ -118,6 +115,7 @@ html {
       rgba(139, 92, 246, 0.26),
       transparent 70%);
   animation: heroShift 10s ease-in-out infinite;
+  will-change: transform;
 }
 
 .hero-visual {
@@ -135,8 +133,10 @@ html {
 
 /* Premium Glowing Hex Profile */
 .hex-container {
+  /* Simplified for performance, kept for aesthetic */
   filter:
-    drop-shadow(0 0 18px rgba(34, 211, 238, 0.75)) drop-shadow(0 0 30px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 100px rgba(34, 211, 238, 0.2)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+    drop-shadow(0 0 20px rgba(34, 211, 238, 0.6)) drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+  will-change: transform;
 }
 
 .hex-shape {
@@ -156,7 +156,7 @@ html {
   position: absolute;
   top: 50%;
   left: 50.5%;
-  transform: translate(-50%, -62%);
+  transform: translate(-50%, -61.55%);
   /* Shift up — head pops above hex top */
   object-fit: cover;
   object-position: 50% 50%;
@@ -170,7 +170,7 @@ html {
       /* Top-right open */
       160% 50%,
       /* Hex right-bottom */
-      50% 100.5%,
+      49.5% 100%,
       /* Hex bottom point */
       3% 80.5%
       /* Hex left-bottom */

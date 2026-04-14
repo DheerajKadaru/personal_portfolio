@@ -67,22 +67,25 @@ export default function Hero() {
               <Button
                 variant="secondary"
                 href="/Dheeraj_Krishna.pdf"
-                className="group !bg-transparent !ring-[var(--accent)] !text-[var(--accent)] hover:!bg-[var(--accent)] hover:!text-white"
+                className="group border border-[var(--accent)] bg-transparent !px-4 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
                 download
               >
-                <span>Resume</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 15 15"
-                  fill="currentColor"
-                  className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="Style: 10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z"
-                    clipRule="evenodd"
-                  />
-                </svg>
+                <div className="flex items-center gap-2">
+                  <span>Resume</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a.75.75 0 01-.75-.75V4.66l-3.22 3.22a.75.75 0 11-1.06-1.06l4.5-4.5a.75.75 0 011.06 0l4.5 4.5a.75.75 0 11-1.06 1.06l-3.22-3.22v12.59a.75.75 0 01-.75.75z"
+                      clipRule="evenodd"
+                      transform="rotate(180 10 10)"
+                    />
+                  </svg>
+                </div>
               </Button>
             </motion.div>
           </motion.div>

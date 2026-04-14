@@ -33,6 +33,27 @@ export default function Navbar() {
     [],
   )
 
+  const handleNavClick = (e, id) => {
+    // If it's a mobile link, we close the menu first
+    setIsOpen(false)
+
+    // Manual scroll for better reliability
+    const targetId = id === 'top' ? 'top' : id
+    const element = document.getElementById(targetId)
+    
+    if (element) {
+      e.preventDefault()
+      
+      // We give a tiny delay to let the menu closure begin
+      // This helps avoid race conditions with layout shifts
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: 'smooth' })
+        // Also update hash manually for URL consistency
+        window.history.pushState(null, '', id === 'top' ? '#' : `#${id}`)
+      }, 10)
+    }
+  }
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <motion.div
@@ -78,10 +99,7 @@ export default function Navbar() {
                         : 'text-[var(--muted)] hover:text-[var(--text-strong)]',
                     ].join(' ')}
                     aria-current={isActive ? 'page' : undefined}
-                    onClick={() => {
-                      setActiveOverride(item.id)
-                      window.setTimeout(() => setActiveOverride(null), 900)
-                    }}
+                    onClick={(e) => handleNavClick(e, item.id)}
                   >
                     {item.label}
                     <span
@@ -141,15 +159,15 @@ export default function Navbar() {
             closed: { height: 0, opacity: 0, transitionEnd: { display: 'none' } },
           }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className="border-t border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl md:hidden"
+          className="border-t border-[var(--border)] bg-[var(--surface-strong)] backdrop-blur-3xl md:hidden"
         >
-          <nav className="flex flex-col p-4">
+          <nav className="flex flex-col gap-1 p-4">
             {items.map((item) => (
               <a
                 key={item.id}
-                href={item.id === 'top' ? '#' : `#${item.id}`}
-                onClick={() => setIsOpen(false)}
-                className="rounded-lg px-4 py-3 text-sm font-medium text-[var(--muted)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--text-strong)]"
+                href={item.id === 'top' ? '#top' : `#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
+                className="rounded-xl px-4 py-4 text-base font-semibold text-[var(--text-strong)] transition active:bg-[var(--surface-subtle)]"
               >
                 {item.label}
               </a>

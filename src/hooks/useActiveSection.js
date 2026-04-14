@@ -65,7 +65,10 @@ export default function useActiveSection() {
 
     const onScroll = () => {
       if (raf) return
-      raf = window.requestAnimationFrame(compute)
+      raf = window.requestAnimationFrame(() => {
+        compute()
+        raf = 0
+      })
     }
 
     const onHashChange = () => compute()
