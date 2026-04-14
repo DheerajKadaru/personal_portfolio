@@ -93,7 +93,7 @@ export default function About() {
                     </div>
                   </div>
 
-                    <div className="mt-5 grid grid-cols-3 gap-3">
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {ABOUT.snapshot.map((s) => {
                         const Component = s.link ? 'a' : 'div'
                         return (

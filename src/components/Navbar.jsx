@@ -4,7 +4,7 @@ import Container from './Container.jsx'
 import { NAV_LINKS } from '../data/nav.js'
 import useActiveSection from '../hooks/useActiveSection.js'
 import useTheme from '../hooks/useTheme.js'
-import { FiMoon, FiSun } from 'react-icons/fi'
+import { FiMoon, FiSun, FiMenu, FiX } from 'react-icons/fi'
 
 function useScrolled(threshold = 8) {
   const { scrollY } = useScroll()
@@ -23,6 +23,7 @@ export default function Navbar() {
   const activeId = useActiveSection()
   const { theme, toggle } = useTheme()
   const [activeOverride, setActiveOverride] = useState(null)
+  const [isOpen, setIsOpen] = useState(false)
 
   const items = useMemo(
     () => [
@@ -114,9 +115,47 @@ export default function Navbar() {
                   <FiMoon className="h-[18px] w-[18px]" />
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className="inline-flex items-center justify-center rounded-lg bg-[var(--surface-subtle)] p-2 text-[var(--text-strong)] ring-1 ring-inset ring-[var(--border)] transition hover:bg-[var(--surface-subtle-hover)] md:hidden"
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              >
+                {isOpen ? (
+                  <FiX className="h-5 w-5" />
+                ) : (
+                  <FiMenu className="h-5 w-5" />
+                )}
+              </button>
             </div>
           </div>
         </Container>
+
+        {/* Mobile Menu */}
+        <motion.div
+          initial="closed"
+          animate={isOpen ? 'open' : 'closed'}
+          variants={{
+            open: { height: 'auto', opacity: 1, display: 'block' },
+            closed: { height: 0, opacity: 0, transitionEnd: { display: 'none' } },
+          }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          className="border-t border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl md:hidden"
+        >
+          <nav className="flex flex-col p-4">
+            {items.map((item) => (
+              <a
+                key={item.id}
+                href={item.id === 'top' ? '#' : `#${item.id}`}
+                onClick={() => setIsOpen(false)}
+                className="rounded-lg px-4 py-3 text-sm font-medium text-[var(--muted)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--text-strong)]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </motion.div>
       </motion.div>
     </header>
   )
